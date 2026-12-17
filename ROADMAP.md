@@ -1,5 +1,7 @@
 # Where Quill can go next
 
+[View the project board](https://github.com/users/chriscollins500/projects/4) · [Follow the design milestone](https://github.com/chriscollins500/quill/milestone/1)
+
 Start with the [current capabilities](CHANGELOG.md) and [open issues](https://github.com/chriscollins500/quill/issues). The questions below are invitations to test ideas. There are no delivery dates attached.
 
 ## Open design questions

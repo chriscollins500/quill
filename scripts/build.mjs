@@ -35,7 +35,8 @@ html = html.replace(
 );
 const hashes = [];
 function embed(js) {
-  const text = js.replace(/\r\n?/g, '\n').replace(/<\/script/gi, '<\\/script');
+  if (js.toLowerCase().includes('</script')) throw new Error('Escape script end tags in the source before bundling.');
+  const text = js.replace(/\r\n?/g, '\n');
   hashes.push("'sha256-" + createHash('sha256').update(text).digest('base64') + "'");
   return '<script>' + text + '</script>';
 }

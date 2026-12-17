@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Quill · Browser studio</title>
+    <meta
+      name="description"
+      content="Create, preview and export a SillyTavern character card in a temporary browser workspace."
+    />
+    <link rel="icon" href="../assets/quill.svg" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../" aria-label="Quill home">← <span>Quill</span></a
+      ><strong>Temporary drafts · Export before reloading or closing</strong
+      ><a href="{{repoUrl}}/releases/latest/download/Quill.html" aria-label="Download the offline editor"
+        >Offline ↓</a
+      >
+    </header>
+    <iframe
+      title="Quill character editor"
+      sandbox="allow-scripts allow-downloads allow-modals"
+      src="app.html"
+    ></iframe>
+  </body>
+</html>

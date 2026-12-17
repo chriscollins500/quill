@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#100e19" />
+    <meta name="description" content="{{description}}" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Quill · Character studio for SillyTavern</title>
+    <link rel="canonical" href="{{siteUrl}}" />
+    <meta property="og:title" content="Quill · Character studio for SillyTavern" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{siteUrl}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:image" content="{{siteUrl}}media/social.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Lyra Vale, the cartographer from Quill’s example card" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/quill.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/space-grotesk-latin.woff2" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/site.js"></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7Z" stroke-width="1" fill="currentColor" />
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.14c-3.21.69-3.88-1.35-3.88-1.35-.53-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.69 1.25 3.35.95.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.18-3.09-.12-.3-.51-1.47.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.78 1.07.78 2.16v3.1c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <nav class="frame" aria-label="Main">
+        <a class="brand" href="./"><img src="assets/quill.svg" alt="" width="38" height="38" />Quill</a>
+        <div class="links" id="links">
+          <a href="#tour">Tour</a><a href="#features">Features</a><a href="#formats">Formats</a
+          ><a href="#faq">FAQ</a><a href="{{repoUrl}}/wiki">Docs <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="tools">
+          <a href="{{repoUrl}}" class="git" aria-label="Quill on GitHub"
+            ><svg><use href="#git" /></svg><span>GitHub</span></a
+          >
+          <a href="{{repoUrl}}/releases/latest/download/Quill.html" class="outline"
+            ><svg aria-hidden="true"><use href="#download" /></svg>Download</a
+          >
+          <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links">
+            <svg aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="sky" aria-hidden="true">
+          <div class="atmosphere"></div>
+          <img class="lyra" src="assets/lyra.webp" width="1024" height="1536" fetchpriority="high" alt="" />
+          <svg class="orbit" viewBox="0 0 800 800">
+            <g fill="none" stroke="currentColor">
+              <circle cx="400" cy="400" r="366" opacity=".55" />
+              <circle cx="400" cy="400" r="382" opacity=".3" />
+              <circle cx="400" cy="400" r="373" stroke-width="5" stroke-dasharray="1 12" opacity=".45" />
+              <path d="M17 610C165 868 834 384 756 151M1 611C155 906 837 394 766 150" opacity=".4" />
+            </g>
+            <g class="starlight">
+              <use href="#spark" x="109" y="144" width="39" height="39" />
+              <use href="#spark" x="48" y="252" width="16" height="16" />
+              <use href="#spark" x="662" y="136" width="21" height="21" />
+              <use href="#spark" x="695" y="606" width="32" height="32" />
+            </g></svg
+          ><canvas id="stars"></canvas>
+        </div>
+        <div class="frame spread">
+          <div class="copy">
+            <p class="overline">
+              <svg aria-hidden="true"><use href="#spark" /></svg>SillyTavern character studio
+            </p>
+            <h1>Create characters<br />that <em>feel alive.</em></h1>
+            <p class="lead">
+              Give them a voice, a world and a first line. Write, preview and upgrade SillyTavern character
+              cards in one private workspace.
+            </p>
+            <div class="actions">
+              <a class="button" href="studio/"
+                >Open studio <svg aria-hidden="true"><use href="#arrow" /></svg></a
+              ><a class="watch" href="media/tour.mp4" data-tour
+                ><i
+                  ><svg aria-hidden="true"><use href="#play" /></svg></i
+                >Watch tour <small>0:30</small></a
+              >
+            </div>
+            <p class="fine">
+              <a href="{{repoUrl}}/releases/latest">v1.9.0</a><span>Free &amp; open source</span
+              ><span>No sign-up</span>
+            </p>
+          </div>
+          <aside class="voice" aria-label="Lyra Vale's sample dialogue">
+            <div><b>Lyra Vale</b> <span>Sky cartographer</span></div>
+            <blockquote aria-live="polite">“How many stars were in the Crown last night?”</blockquote>
+            <button aria-label="Next line from Lyra" title="Next line from Lyra" hidden>
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </aside>
+        </div>
+      </section>
+      <section id="tour" class="frame section">
+        <div class="intro">
+          <div>
+            <p class="overline">Inside Quill</p>
+            <h2>From a sketch to a <em>story.</em></h2>
+          </div>
+          <p>Follow Lyra from the first draft to a playable card. Pick a view to explore the editor.</p>
+        </div>
+        <div class="gallery">
+          <div class="choices" data-selector="screen" role="group" aria-label="Editor views">
+            <button aria-pressed="true" data-pick="editor">Editor</button
+            ><button aria-pressed="false" data-pick="guide">First card</button
+            ><button aria-pressed="false" data-pick="preview">Chat preview</button>
+            <a class="watch" href="media/tour.mp4" data-tour
+              ><i
+                ><svg aria-hidden="true"><use href="#play" /></svg></i
+              >Play tour</a
+            >
+          </div>
+          <a href="media/editor.webp" class="shot" data-expand aria-label="Enlarge editor view"
+            ><img
+              id="screen"
+              loading="lazy"
+              src="media/editor.webp"
+              width="2112"
+              height="1320"
+              alt="Lyra's character sheet, portrait and editor controls in Quill"
+            /><span aria-hidden="true">⤢</span></a
+          >
+        </div>
+        <p class="caption" id="description" aria-live="polite">
+          Keep Lyra’s traits, scenario and portrait together while you write.
+        </p>
+      </section>
+      <section id="features" class="band">
+        <div class="frame section">
+          <p class="overline">Tools for writers</p>
+          <h2>More than a <em>portrait.</em></h2>
+          <div class="chapters">
+            <article>
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M5 35 27 4h10v10L5 35M25 7l9 9M5 35h29M14 22l4 4" />
+                <circle cx="8" cy="9" r="3" />
+              </svg>
+              <h3>Find their voice</h3>
+              <p>
+                Start with guided prompts. Give your character a habit, a secret and a reason to speak. Check
+                spelling and grammar with Harper in English.
+              </p>
+              <a href="{{repoUrl}}/wiki/Your-first-card">Make your first card ↗</a>
+            </article>
+            <article>
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path
+                  d="M4 7q8-3 16 3 8-6 16-3v24q-8-3-16 3-8-6-16-3ZM20 10v24M9 14l6 1m-6 5 6 1m10-6 6-1m-6 7 6-1"
+                />
+              </svg>
+              <h3>Build a world</h3>
+              <p>
+                Write alternate greetings, connect lore to keywords and preview how a preset shapes the
+                prompt. Try a group scene before inviting a model in.
+              </p>
+              <a href="{{repoUrl}}/wiki/Writing-and-testing">Explore dialogue and lore ↗</a>
+            </article>
+            <article>
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M33 14A14 14 0 0 0 6 16M26 14h8V6M7 26a14 14 0 0 0 27-2M14 26H6v8" />
+                <use href="#spark" x="13" y="13" width="14" height="14" />
+              </svg>
+              <h3>Keep edits in sync</h3>
+              <p>
+                Open a profile in the downloaded editor. Review conflicting edits, back up before saving and
+                use Quill Live to update an open SillyTavern tab.
+              </p>
+              <a href="{{repoUrl}}/wiki/Live-editing">Set up live editing ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="formats" class="frame section formats">
+        <div>
+          <p class="overline">Format guide</p>
+          <h2>
+            What are you<br />
+            <em>taking along?</em>
+          </h2>
+          <p>
+            Import an older card and review the upgrade. Choose an export that fits what you want to keep.
+          </p>
+          <a href="{{repoUrl}}/wiki/Formats-and-upgrades">Read the compatibility guide ↗</a>
+        </div>
+        <div class="picker">
+          <div class="choices" role="group" data-selector="formats" aria-label="Choose a file format">
+            <button aria-pressed="true" data-pick="png">PNG</button
+            ><button aria-pressed="false" data-pick="json">JSON</button
+            ><button aria-pressed="false" data-pick="charx">CHARX</button
+            ><button aria-pressed="false" data-pick="byaf">BYAF</button
+            ><button aria-pressed="false" data-pick="qst">QST</button>
+          </div>
+          <article aria-live="polite">
+            <span class="file">.png</span>
+            <h3>A card for SillyTavern</h3>
+            <p>
+              Share a portrait with V2 and V3 character data embedded inside. Send the original file. Image
+              services that recompress it can strip out the character.
+            </p>
+            <p class="limit">Separate chat files and profile backgrounds stay behind.</p>
+          </article>
+        </div>
+      </section>
+      <section id="faq" class="frame section faq">
+        <div>
+          <p class="overline">Field notes</p>
+          <h2>Common <em>questions.</em></h2>
+          <a href="{{repoUrl}}/discussions/categories/q-a">Ask the community ↗</a>
+        </div>
+        <div>
+          <details>
+            <summary>Can I use Quill without installing anything?</summary>
+            <p>
+              Yes. <a href="studio/">Open the studio</a> and try the example, start a new character or import
+              a card. It runs in your browser. Export before closing or reloading the page. For persistent
+              drafts, download Quill.html and open it in a desktop browser.
+            </p>
+          </details>
+          <details>
+            <summary>Where does my writing go?</summary>
+            <p>
+              The website serves the editor from GitHub Pages. It processes cards and proofreading on your
+              device and keeps drafts in memory. For sensitive files or access to a profile, use the offline
+              edition. Keep exported copies alongside browser autosaves.
+            </p>
+          </details>
+          <details>
+            <summary>Will it talk like my character?</summary>
+            <p>
+              The preview shows greetings, substitutions and prompt structure. A live conversation depends on
+              the model, preset, extensions and chat history.
+              <a href="{{repoUrl}}/wiki/Writing-and-testing">Test the character in SillyTavern</a> before you
+              share.
+            </p>
+          </details>
+          <details>
+            <summary>Can I edit a character while chatting?</summary>
+            <p>
+              Yes. Open your profile in desktop Chrome or Edge using the downloaded editor. Review incoming
+              changes and let a generation finish before saving. The optional
+              <a href="{{repoUrl}}/releases/latest/download/quill-live.zip">Quill Live extension</a> needs one
+              initial reload. <a href="{{repoUrl}}/wiki/Live-editing">See setup instructions</a>.
+            </p>
+          </details>
+          <details>
+            <summary>How do I keep chats, images and scenarios?</summary>
+            <p>
+              Keep the original file. Use BYAF for supported Backyard scenes and media. To preserve an entire
+              SillyTavern profile, close SillyTavern and make an encrypted full backup in the offline edition.
+              <a href="{{repoUrl}}/wiki/Backups-and-recovery">Check what the backup covers</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Can I automate exports?</summary>
+            <p>
+              Yes. The source includes a local REST API and a standard I/O MCP server. Both work with card
+              data and an exchange folder.
+              <a href="{{repoUrl}}/blob/main/docs/automation.md">Read the API and MCP guide</a>.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="offline" class="end">
+        <img alt="" src="assets/quill.svg" width="58" height="58" loading="lazy" />
+        <h2>Take Quill <em>offline.</em></h2>
+        <p>One file. Open it in your browser and keep writing, even without a connection.</p>
+        <div class="actions">
+          <a class="button" href="{{repoUrl}}/releases/latest/download/Quill.html"
+            ><svg aria-hidden="true"><use href="#download" /></svg>Download Quill.html</a
+          ><a class="outline" href="studio/"
+            >Open studio <svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <a class="note" href="{{repoUrl}}/releases/latest">Release notes, checksums and Quill Live ↗</a>
+      </section>
+    </main>
+    <footer class="frame">
+      <a class="brand" href="#top"><img src="assets/quill.svg" alt="" width="32" height="32" />Quill</a>
+      <a href="{{repoUrl}}">GitHub</a><a href="{{repoUrl}}/wiki">Guides</a
+      ><a href="{{repoUrl}}/discussions">Discussions</a><a href="{{repoUrl}}/issues">Issues</a
+      ><a href="{{repoUrl}}/projects">Roadmap</a><a href="{{repoUrl}}/security">Security</a
+      ><a href="{{repoUrl}}/blob/main/LICENSE">MIT license</a>
+      <p>An independent project for the SillyTavern community.</p>
+    </footer>
+    <dialog aria-labelledby="viewer-title">
+      <div>
+        <strong id="viewer-title">Quill tour</strong><button aria-label="Close viewer" autofocus>×</button>
+      </div>
+      <video controls playsinline preload="none" poster="media/poster.webp" src="media/tour.mp4">
+        <track default kind="captions" srclang="en" label="English" src="media/tour.vtt" />
+      </video>
+      <img hidden alt="" />
+    </dialog>
+  </body>
+</html>

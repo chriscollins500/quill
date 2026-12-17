@@ -33,10 +33,8 @@ try {
   const field = label('Example dialogue');
   const saved = () => page.getByText('Saved locally', { exact: true }).waitFor({ state: 'attached' });
   if (component) {
-    const html = readFileSync(file('index.html'), 'utf8').replace(
-      /<script src="[^"]+"><\/script>|<link [^>]+>|<img [^>]+>/g,
-      ''
-    );
+    const html = readFileSync(file('index.html'), 'utf8').split('\n')
+      .filter(line => !['<script ', '<link ', '<img '].some(tag => line.includes(tag))).join('\n');
     await page.route('**/*', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: html }));
     await page.goto('http://127.0.0.1:31103/');
     await page.addStyleTag({ content: readFileSync(file('style.css'), 'utf8') });

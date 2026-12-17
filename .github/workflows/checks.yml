@@ -33,6 +33,7 @@ jobs:
           package-manager-cache: false
       - run: npm run build
       - run: npm test
+      - run: npm run site:build
 
   dependency-review:
     name: Review dependencies
