@@ -152,11 +152,21 @@
       }
       function review() {
         if (!pending) return;
-        const { remote, conflicts, revision, prior } = pending;
+        const opened = pending;
+        const { remote, conflicts, revision, prior } = opened;
         const local = origin(doc);
         const form = el('div', 'stacked st-panel');
         const choices = Object.create(null);
-        const valid = () => form.isConnected && modal.open && still(revision, prior);
+        const valid = () => pending === opened && form.isConnected && modal.open && still(revision, prior);
+        async function checkSource() {
+          const latest = await TavernWatch.read(await TavernWatch.incoming(root, prior), prior);
+          if (valid() && latest.tavern.signature !== remote.tavern.signature) {
+            pending = null;
+            paint('Rechecking your changes against SillyTavern.');
+            watcher.refresh();
+            throw Error('SillyTavern changed again. Close this review to see the newest changes.');
+          }
+        }
         const respond = async (both) => {
           if (!valid()) throw Error('Your draft changed. Close this review and compare again.');
           if (!both && conflicts.some((item) => !choices[item.key]))
@@ -167,15 +177,15 @@
               ? { doc: remote, dirty: false }
               : await TavernMerge.reconcile(doc.origin, local, remote, choices);
             if (merged.conflicts?.length) throw Error('Review all choices first.');
-            const latest = await TavernWatch.read(await TavernWatch.incoming(root, prior), prior);
-            if (latest.tavern.signature !== remote.tavern.signature) {
-              watcher.refresh();
-              throw Error('SillyTavern changed again. Close this review to see the newest changes.');
-            }
+            await checkSource();
             if (!valid()) return;
             // A durable independent revision must exist before any explicit
             // replacement of local work. Quota errors leave this review open.
             await Drafts.save({ ...local, checkpoint: 'Before SillyTavern sync' });
+            if (!valid()) return;
+            // The host can append a reply while IndexedDB is checkpointing.
+            // Only install the revision that was actually reviewed.
+            await checkSource();
             if (!valid()) return;
             close();
             await install(remote, merged);
@@ -194,7 +204,7 @@
               : 'This older draft has no comparison history. Open the updated character and keep your local draft as a checkpoint in My cards.'
           )
         );
-        conflicts.forEach(({ key, label, local, remote, canKeep }, i) => {
+        conflicts.forEach(({ key, label, local, remote, canKeep, full }, i) => {
           const title = label.replace(/^data \/ /, '').replace(/^./, (ch) => ch.toUpperCase());
           const box = el('fieldset', 'st-decision', el('legend', '', title));
           function option(title, value, preview) {
@@ -216,6 +226,21 @@
               )
             );
           option('Use SillyTavern', 'remote', remote);
+          if (full) {
+            const body = el('div');
+            const details = el('details', 'st-full-text', el('summary', '', 'Compare full text'), body);
+            details.ontoggle = () => {
+              body.replaceChildren();
+              if (!details.open) return;
+              for (const [source, text] of [['My draft', full.local], ['SillyTavern', full.remote]]) {
+                const block = el('pre', '', text);
+                block.tabIndex = 0;
+                block.setAttribute('aria-label', source);
+                body.append(el('b', '', source), block);
+              }
+            };
+            box.append(details);
+          }
           form.append(box);
         });
         form.append(

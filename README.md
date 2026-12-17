@@ -45,6 +45,8 @@
 
 ### Pick the file that fits
 
+Open **Export options → Compare exports before downloading** to [review what each file carries](docs/export-review.md). Choose **PNG · profile only** to share the portrait and basic writing while keeping your archive private. Read the included text before sharing.
+
 - **PNG** carries a portrait with V3 card data and a V2 fallback. **JSON** is useful for inspecting or scripting the text. Check warnings when exporting V2.
 - **CHARX** bundles V3 data and attachments. A Quill CHARX can also carry original Backyard scenario records. Other readers may only use the V3 view.
 - **BYAF** keeps Backyard scenarios, artwork and settings together. To bring them into SillyTavern 1.19.1 as separate chats with backgrounds, export **SillyTavern BYAF** and import as a **new** character. A replacement can skip these files.

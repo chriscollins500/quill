@@ -109,6 +109,7 @@
     } catch {}
   }
   function status(text, symbol = 'check') {
+    if ($('#saved').textContent === text) return;
     $('#saved').replaceChildren(icon(symbol), text);
     $('#saved').classList.toggle('problem', symbol === 'warning');
   }
@@ -350,7 +351,9 @@
             render();
             if (matchMedia('(max-width:760px)').matches) $('nav').scrollIntoView({ block: 'start' });
             else window.scrollTo(0, 0);
-            $('nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            const current = $('nav [aria-current]');
+            current.focus({ preventScroll: true });
+            current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
           },
           'plain'
         );
@@ -543,14 +546,19 @@
       }
     }
     const issues = [...errors, ...warnings];
+    const summary = stack(
+      row(
+        icon(errors.length || warnings.length ? 'warning' : 'check'),
+        errors.length ? 'Changes required' : warnings.length ? 'Ready with warnings' : 'Ready for SillyTavern'
+      ),
+      ...issues.slice(0, 1).map(note)
+    );
+    summary.id = 'modal-description';
     show(
       'Compatibility check',
       stack(
-        row(
-          icon(errors.length ? 'warning' : 'check'),
-          errors.length ? 'Changes required' : 'Ready for SillyTavern'
-        ),
-        ...issues.map(note),
+        summary,
+        ...issues.slice(1).map(note),
         note(
           'Quill reads each export back and checks the card fields before download. PNG includes V3 and V2. Use CHARX for attached files.'
         ),
@@ -740,33 +748,12 @@
       }
       throw Error(errors[0]);
     }
-    const initial = snapshot(),
-      filename = base() + (history === 'omit' ? ' - no history' : '');
-    const main = CardIO.mainOf(initial.card.data.assets);
-    if (!Byaf.is(initial) && (format === 'png' || !main || main.uri === 'ccdefault:'))
-      initial.portrait ??= neutral;
-    if (format === 'png' && CardIO.extension(initial.portrait) !== 'png')
-      initial.portrait = await raster(initial.portrait);
-    const bytes = await CardIO.export(initial, format, { history });
-    const ext = {
-      json: '.json',
-      v2: '-v2.json',
-      charx: '.charx',
-      png: '.png',
-      byaf: '.byaf',
-      stbyaf: ' - SillyTavern.byaf',
-    }[format];
-    download(
-      bytes,
-      filename + ext,
-      format === 'png'
-        ? 'image/png'
-        : ['charx', 'byaf', 'stbyaf'].includes(format)
-          ? 'application/zip'
-          : 'application/json'
-    );
+    saveDownload(await ExportReview.prepare(snapshot(), format, history, base(), { neutral, raster }));
+  }
+  function saveDownload({ name, bytes, mime }) {
+    download(bytes, name, mime);
     close();
-    toast('Exported ' + filename + ext + ' · Fields verified');
+    toast('Exported ' + name + ' · Fields verified');
   }
   function backyard() {
     const target = doc,
@@ -794,6 +781,20 @@
     );
     const include = UI.input('Include saved chats and swipes', '', '', 'checkbox');
     include.checked = true;
+    const original = snapshot(), id = doc.id, filename = base();
+    const review = ExportReview.panel({
+      source: original,
+      include,
+      prepareFile: (format, history) =>
+        ExportReview.prepare(original, format, history, filename, { neutral, raster }),
+      current: () =>
+        id === doc.id &&
+        original.portrait === doc.portrait &&
+        original.files.size === doc.files.size &&
+        [...original.files].every(([path, bytes]) => doc.files.get(path) === bytes) &&
+        JSON.stringify(original.card) === JSON.stringify(doc.card),
+      save: saveDownload,
+    });
     const send = (format) => output(format, include.checked ? 'include' : 'omit');
     const notes = Byaf.transferNotes(doc.card);
     const help = notes.length
@@ -846,6 +847,7 @@
                 ),
               ]
             : []),
+          review,
           host,
           archive,
           choice('CHARX package', 'V3 card with Backyard files for reopening in Quill', 'stack', () =>
@@ -865,6 +867,7 @@
     show(
       'Export card',
       stack(
+        review,
         direct,
         choice('PNG character card', 'Portrait with V3 + V2 data · SillyTavern', 'image', () =>
           output('png')

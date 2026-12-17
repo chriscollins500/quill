@@ -1,6 +1,6 @@
 {
   "name": "quill-character-studio",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "private": true,
   "description": "Offline-first SillyTavern character card studio, REST API and MCP server",
   "scripts": {
@@ -12,6 +12,10 @@
     "site:verify": "node --use-system-ca scripts/pages.mjs verify",
     "site:preview": "node scripts/preview.mjs",
     "test:studio": "node tests/studio.mjs",
+    "test:exports": "node tests/export-review-browser.mjs && node tests/export-review-browser.mjs --http",
+    "test:trace": "node tests/prompt-trace.mjs",
+    "test:conflict": "node tests/tavern-conflict-native.mjs",
+    "test:keyboard": "node tests/keyboard-browser.mjs && node tests/keyboard-browser.mjs --http",
     "test:website": "node tests/website.mjs",
     "site:media": "node scripts/capture-tour.mjs",
     "test:st": "node tests/interop.mjs",

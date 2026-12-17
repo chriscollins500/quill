@@ -45,6 +45,53 @@ dialog.prompt-lab {
 .prompt-lab .lab-drop {
   border: 1px dashed var(--gold);
 }
+.export-review {
+  padding: 12px 15px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.export-review summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 600;
+}
+.export-review .row {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.export-review select {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 200px;
+}
+.export-review .note {
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+.export-review .note:empty {
+  display: none;
+}
+.export-result {
+  border-top: 1px solid var(--border);
+  margin: 12px 0;
+  padding-top: 12px;
+}
+.export-result details {
+  margin: 8px 0;
+}
+.export-result strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.export-counts {
+  color: #95d9bd;
+  font-size: 14px;
+  font-weight: 600;
+}
 dialog.composer {
   width: min(650px, 94vw);
 }
@@ -181,6 +228,14 @@ button:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
+}
+/* The split button and horizontal section scroller clip outer outlines. */
+.split button:focus-visible,
+nav button:focus-visible {
+  outline-offset: -3px;
+}
+.split button:focus-visible {
+  outline-color: #281d13;
 }
 h1,
 h2,
@@ -1382,9 +1437,6 @@ dialog.wide {
     min-height: 33px;
     font-size: 13px;
   }
-  #saved {
-    display: none;
-  }
   #import {
     margin-right: 5px;
   }
@@ -1975,9 +2027,22 @@ kbd {
     padding-inline: 4px;
   }
 }
-@media (max-width: 560px) and (min-width: 531px) {
+/* Keep live status regions in the accessibility tree, even on small screens. */
+#toast:empty {
+  border: none;
+  min-width: 0;
+  padding: 0;
+  box-shadow: none;
+}
+@media (max-width: 560px) {
   #saved {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    font-size: 13px;
   }
 }
 @media (max-width: 416px) {

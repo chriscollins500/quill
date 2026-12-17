@@ -78,7 +78,7 @@
     <div class="modal-head"><h2 id="modal-title"></h2><button id="close" data-icon="close" class="plain" aria-label="Close"></button></div>
     <div id="panel"></div>
   </dialog>
-  <div id="toast" role="status" hidden></div>
+  <div id="toast" role="status" aria-atomic="true"></div>
   <input id="load" type="file" accept=".png,.apng,.json,.charx,.byaf,.yaml,.yml" multiple hidden>
   <input id="picture" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden>
   <script src="js/codec.js"></script>
@@ -89,6 +89,7 @@
   <script src="js/byaf.js"></script>
   <script src="js/byaf-host.js"></script>
   <script src="js/package.js"></script>
+  <script src="js/export-review.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/sample.js"></script>
   <script src="js/ui.js"></script>
