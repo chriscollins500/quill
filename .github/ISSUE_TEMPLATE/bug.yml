@@ -1,0 +1,56 @@
+name: Report a bug
+description: Something in the editor, website, proofreading, local API or MCP did not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For lost fields, altered chats or a sync conflict, use the **Card or profile mismatch** form.
+        For security issues, [report privately](https://github.com/chriscollins500/quill/security/advisories/new).
+
+        This report is public. Use invented text. Leave out private cards, images, paths, console tokens and backups.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - Standalone Quill.html
+        - Online studio
+        - Website or downloads
+        - Local web server or HTTP API
+        - MCP client
+        - Quill Live in SillyTavern
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Give the Quill version or URL, browser and operating system. Add Node.js or SillyTavern versions if relevant.
+      placeholder: Quill 1.9.0, Chrome on Windows
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can another person reproduce this?
+      description: Start with Lyra or a blank card if possible. Include the buttons or keys you used.
+      placeholder: |
+        1. Open the sample.
+        2. Choose Proofread.
+        3. Select British English.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+      description: Include a short, sanitized error message if available.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other observations
+      description: If this is a display or access issue, include zoom level, screen size, keyboard steps or assistive technology when useful.

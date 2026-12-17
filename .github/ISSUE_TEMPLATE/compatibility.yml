@@ -1,0 +1,63 @@
+name: Card or profile mismatch
+description: A character field, scenario, conversation, portrait or background changed unexpectedly.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the original and stop writing to the affected profile. See [recovery steps](https://github.com/chriscollins500/quill/wiki/Backups-and-recovery) first.
+
+        Never attach a profile, backup, real chat, card, journal, passphrase or token. Use made-up names and messages. [Report a security risk privately](https://github.com/chriscollins500/quill/security/advisories/new).
+  - type: dropdown
+    id: stage
+    attributes:
+      label: When did you first notice the mismatch?
+      options:
+        - Import or upgrade in Quill
+        - Download and reopen in Quill
+        - Import or prompt in SillyTavern
+        - Following a profile from Quill
+        - Direct save or delivery through Quill Live
+        - Backup verification or restore
+        - API or MCP conversion
+        - Other or unknown
+    validations:
+      required: true
+  - type: input
+    id: journey
+    attributes:
+      label: Source and destination
+      description: Include the formats, import mode or specific menu choice.
+      placeholder: BYAF archive → Quill → CHARX → Quill
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions you used
+      description: Include Quill, browser, operating system and any relevant SillyTavern or Quill Live version. Unknown is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened in order?
+      description: Use a small synthetic example. For a live update, include which app saved first, open dialogs and any unsent edits.
+      placeholder: |
+        1. Make a card with two greetings.
+        2. Change only Personality in Quill.
+        3. Save a new chat turn in SillyTavern.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Which value should have stayed the same, and what did you see?
+      description: Use field names, fake values, counts or selected reply numbers. Say whether it differs in the file, editor or host prompt.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings that may matter
+      description: For a prompt or group issue, mention the preset type, speaker mode, relevant extension and whether a fresh chat behaves differently. Do not retry a risky write.

@@ -1,0 +1,12 @@
+changelog:
+  categories:
+    - title: Fixes and data preservation
+      labels: [bug]
+    - title: New capabilities
+      labels: [enhancement]
+    - title: Guides and examples
+      labels: [documentation]
+    - title: Dependencies
+      labels: [dependencies]
+    - title: Other changes
+      labels: ["*"]

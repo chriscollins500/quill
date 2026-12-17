@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Quill · SillyTavern Character Studio</title>
+  <link rel="icon" href="assets/quill.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="js/backyard.css">
+  <link rel="stylesheet" href="js/tavern-panel.css">
+</head>
+<body>
+  <header><div class="bar">
+    <div class="brand"><img src="assets/quill.svg" width="38" height="38" alt="">Quill</div>
+    <i class="rule"></i>
+    <button id="library" class="ghost" data-icon="library">My cards<span data-icon="down"></span></button>
+    <button id="new" class="ghost" data-icon="plus" aria-label="New card"><span>New card</span></button>
+    <button id="tavern" class="ghost" data-icon="vault" aria-label="SillyTavern" title="Save, import, back up or restore SillyTavern"><span>SillyTavern</span></button>
+    <div class="spacer"></div>
+    <button id="commands" class="ghost" data-icon="search" aria-label="Find tools and fields" title="Find tools and fields (Ctrl+K)"><kbd>Ctrl K</kbd></button>
+    <span id="saved" role="status">Opening…</span>
+    <div class="history">
+      <button id="undo" class="plain" data-icon="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled></button>
+      <button id="redo" class="plain" data-icon="redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled></button>
+    </div>
+    <i class="rule end"></i>
+    <button id="import" data-icon="import" aria-label="Import card"><span>Import</span></button>
+    <div class="split">
+      <button id="export" class="primary" aria-label="Export card as PNG" title="Export PNG (Ctrl+S)" data-icon="export">Export<span>&nbsp;card</span></button>
+      <button id="formats" class="primary" data-icon="down" aria-label="Export options" title="Export options"></button>
+    </div>
+  </div></header>
+  <main>
+    <aside>
+      <div id="cover">
+        <img id="portrait" alt="Character portrait">
+        <div class="glass">
+          <button id="favorite" data-icon="heart" title="Favorite in My cards" aria-label="Favorite in My cards"></button>
+          <button id="full" data-icon="expand" title="View full portrait" aria-label="View full portrait"></button>
+        </div>
+        <div class="caption">
+          <div class="ornament"><span></span>✦<span></span></div>
+          <h1 id="title"></h1>
+          <div id="badges" class="tags"></div>
+        </div>
+      </div>
+      <div class="image-actions">
+        <button id="change" data-icon="image">Change portrait</button>
+        <button id="crop" data-icon="crop" title="Crop portrait" aria-label="Crop portrait"></button>
+        <button id="photo-options" data-icon="more" title="Portrait options" aria-label="Portrait options"></button>
+      </div>
+      <button id="usage"></button>
+    </aside>
+    <section id="editor">
+      <div id="welcome" hidden></div>
+      <nav aria-label="Card sections"></nav>
+      <div id="migration" hidden></div>
+      <div id="tavern-sync" role="status" aria-live="polite" hidden></div>
+      <div class="section-title">
+        <h2 id="heading"></h2>
+        <div class="editor-actions">
+          <button id="tools" data-icon="tools" title="Compare, save checkpoints, find and replace" aria-label="Card tools"><span>Tools</span></button>
+          <button id="proofread" data-icon="spell" title="Spelling and grammar (F7)" aria-label="Proofread"><span>Proofread</span></button>
+          <button id="preview" data-icon="eye">Preview<span>&nbsp;chat</span></button>
+        </div>
+      </div>
+      <div id="fields"></div>
+      <footer>
+        <button id="guide" class="plain" data-icon="compass">Guide</button>
+        <button id="check" class="plain" data-icon="check">Check card</button>
+        <button id="raw" class="plain" data-icon="code">Edit JSON</button>
+        <button id="help" class="plain" data-icon="help">Help</button>
+      </footer>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-head"><h2 id="modal-title"></h2><button id="close" data-icon="close" class="plain" aria-label="Close"></button></div>
+    <div id="panel"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <input id="load" type="file" accept=".png,.apng,.json,.charx,.byaf,.yaml,.yml" multiple hidden>
+  <input id="picture" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden>
+  <script src="js/codec.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/yaml.js"></script>
+  <script src="js/legacy.js"></script>
+  <script src="js/upgrade.js"></script>
+  <script src="js/byaf.js"></script>
+  <script src="js/byaf-host.js"></script>
+  <script src="js/package.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/harper.js"></script>
+  <script src="js/proof.js"></script>
+  <script src="js/review.js"></script>
+  <script src="js/lore.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/lab.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/migrate.js"></script>
+  <script src="js/commands.js"></script>
+  <script src="js/backyard.js"></script>
+  <script src="js/tavern-index.js"></script>
+  <script src="js/tavern-vault.js"></script>
+  <script src="js/tavern-draft.js"></script>
+  <script src="js/tavern-card.js"></script>
+  <script src="js/tavern-scenes.js"></script>
+  <script src="js/tavern-stories.js"></script>
+  <script src="js/tavern-create.js"></script>
+  <script src="js/tavern-live.js"></script>
+  <script src="js/tavern-save.js"></script>
+  <script src="js/tavern-merge.js"></script>
+  <script src="js/tavern-watch.js"></script>
+  <script src="js/tavern-sync.js"></script>
+  <script src="js/tavern-writer.js"></script>
+  <script src="js/tavern-panel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

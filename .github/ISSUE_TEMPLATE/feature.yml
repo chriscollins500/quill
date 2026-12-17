@@ -1,0 +1,33 @@
+name: Propose a specific improvement
+description: Describe a change with a result another person could check.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For early ideas or brainstorming, try [Ideas](https://github.com/chriscollins500/quill/discussions/categories/ideas). Use only invented examples in this public form.
+  - type: textarea
+    id: task
+    attributes:
+      label: Which task is difficult today?
+      description: Describe the step where you lose time, context or work.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What should change?
+      description: Give one example of the action and the outcome you want.
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How would you check it?
+      description: Include one detail the improvement must preserve, such as an unpublished greeting, keyboard focus or an unselected swipe.
+    validations:
+      required: true
+  - type: input
+    id: related
+    attributes:
+      label: Related public issue or discussion

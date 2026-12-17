@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/chriscollins500/quill/discussions/categories/q-a
+    about: Get help with a field, a file format, a preset or a SillyTavern workflow.
+  - name: Recover a draft or profile
+    url: https://github.com/chriscollins500/quill/wiki/Backups-and-recovery
+    about: Check local copies and restore a backup without replacing the original.
+  - name: Report a security vulnerability privately
+    url: https://github.com/chriscollins500/quill/security/advisories/new
+    about: Tell the maintainer about a security issue without posting the details publicly.
+  - name: Discuss an idea
+    url: https://github.com/chriscollins500/quill/discussions/categories/ideas
+    about: Explore a writing or editing workflow with other people before proposing a specific change.

@@ -1,0 +1,24 @@
+name: Improve the documentation
+description: Report a missing step, confusing term, broken link or incorrect example.
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which guide, screen or section?
+      description: Include the public page address or the button name. Omit local file paths.
+      placeholder: Wiki → Live editing → Follow a character
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Where did you get stuck?
+      description: Tell us what you were trying to do and which instruction was unclear. Use fictional examples only.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What wording or example would help?
+      description: A suggested correction or an accurate menu label is welcome.

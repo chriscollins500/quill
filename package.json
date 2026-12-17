@@ -1,0 +1,37 @@
+{
+  "name": "quill-character-studio",
+  "version": "1.9.0",
+  "private": true,
+  "description": "Offline-first SillyTavern character card studio, REST API and MCP server",
+  "scripts": {
+    "start": "node server.mjs",
+    "mcp": "node mcp.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.*",
+    "test:st": "node tests/interop.mjs",
+    "test:tavern": "node tests/tavern-browser.mjs && node tests/tavern-browser.mjs --http && node tests/tavern-native.mjs",
+    "test:save": "node tests/tavern-browser.mjs --bundle && node tests/tavern-save-native.mjs",
+    "test:live": "node tests/tavern-browser.mjs --bundle && node tests/tavern-live-native.mjs",
+    "test:auto": "node tests/tavern-auto-browser.mjs && node tests/tavern-auto-native.mjs",
+    "test:incoming": "node tests/tavern-incoming-browser.mjs && node tests/tavern-linked-native.mjs && node tests/tavern-incoming-native.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:served": "node tests/browser.mjs --http",
+    "test:proofread": "node tests/review.mjs",
+    "test:tools": "node tests/tools-browser.mjs && node tests/merge-browser.mjs",
+    "test:guide": "node tests/guide-browser.mjs && node tests/guide-browser.mjs --http",
+    "test:byaf": "node tests/backyard-browser.mjs --examples && node tests/backyard-browser.mjs --http --examples && node tests/byaf-native.mjs",
+    "test:upgrade": "node tests/upgrade-native.mjs && node tests/yaml-native.mjs",
+    "test:lab": "node tests/lab-native.mjs && node tests/lab-browser.mjs",
+    "test:dialogue": "node tests/dialogue-runtime.mjs && node tests/dialogue-browser.mjs",
+    "test:fields": "node tests/field-bindings.mjs",
+    "test:groups": "node tests/groups.mjs",
+    "test:presets": "node tests/presets.mjs",
+    "test:extensions": "node tests/extensions.mjs",
+    "test:storage": "node tests/storage.mjs"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "license": "MIT",
+  "repository": "github:chriscollins500/quill"
+}

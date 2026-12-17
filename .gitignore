@@ -1,0 +1,10 @@
+/dist/
+/dist-*/
+/node_modules/
+/coverage/
+/Quill.html
+/exchange/
+/.validation/
+/tests/.capture-*
+/tests/.vault-*
+/tests/external/

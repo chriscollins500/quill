@@ -1,0 +1,29 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with [Troubleshooting](https://github.com/chriscollins500/quill/wiki/Troubleshooting). Use [issue forms](https://github.com/chriscollins500/quill/issues/new/choose) for reproducible defects and [private reporting](https://github.com/chriscollins500/quill/security/advisories/new) for security concerns.
+
+        This is public. Leave out private cards, transcripts, file paths, backups and credentials.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to do?
+      description: Give a short example using invented names and writing.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try, and what did you see?
+      description: Mention your starting format and where the result was different from what you expected.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: How are you running Quill?
+      description: Include the edition, browser and SillyTavern version if known.
+  - type: markdown
+    attributes:
+      value: When a reply resolves your question, mark it as the answer so other writers can find it.

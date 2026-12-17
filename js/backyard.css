@@ -1,0 +1,171 @@
+dialog.backyard {
+  width: min(760px, 94vw);
+  overflow-wrap: anywhere;
+  scroll-padding-bottom: 86px;
+}
+.backyard .byaf-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+}
+.backyard .byaf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 650;
+}
+.backyard .byaf-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px;
+  gap: 3px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+.backyard .byaf-tabs button {
+  padding: 0 2px;
+  font-size: 13px;
+}
+.backyard .byaf-tabs button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--gold);
+  border-color: #514538;
+}
+.backyard .byaf-notice:not(:empty) {
+  margin-bottom: 12px;
+  color: var(--gold);
+}
+.backyard .byaf-error:not(:empty) {
+  color: #ffaaa8;
+}
+.backyard .byaf-actions {
+  display: flex;
+  align-items: center;
+  position: sticky;
+  bottom: -26px;
+  background: #1a1923;
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+  margin: 16px 0 -10px;
+  z-index: 1;
+}
+.backyard .byaf-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.backyard .byaf-card,
+.backyard .byaf-bg,
+.backyard .byaf-message {
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.backyard .byaf-card,
+.backyard .byaf-bg {
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.backyard .byaf-bg {
+  grid-template-columns: 40% minmax(0, 1fr);
+}
+.backyard .byaf-preview {
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border-radius: 9px;
+  overflow: hidden;
+  text-align: center;
+  min-height: 115px;
+}
+.backyard .byaf-preview img {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  display: block;
+}
+.backyard .byaf-zoom {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: none;
+  cursor: zoom-in;
+  background: var(--bg);
+}
+.backyard .byaf-zoom:focus-visible {
+  outline-offset: -3px;
+}
+.backyard .byaf-zoom .icon {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  padding: 4px;
+  width: 23px;
+  height: 23px;
+  border-radius: 5px;
+  background: #12111cc2;
+}
+.backyard :is(.byaf-card, .byaf-bg):has(.byaf-large) {
+  grid-column: 1/-1;
+  grid-template-columns: minmax(0, 1fr);
+}
+.backyard .byaf-large img {
+  height: min(52dvh, 510px);
+}
+.backyard .byaf-large button {
+  cursor: zoom-out;
+}
+.backyard .byaf-message .row {
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.backyard .byaf-human .row {
+  color: #95d9bd;
+}
+.backyard .byaf-message select {
+  width: auto;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.backyard .byaf-speech {
+  white-space: pre-wrap;
+  max-height: 40vh;
+  overflow: auto;
+}
+@media (max-width: 660px) {
+  .backyard .byaf-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .backyard .byaf-actions {
+    bottom: -18px;
+  }
+}
+@media (max-width: 520px) {
+  .backyard .byaf-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .backyard .byaf-picker select {
+    grid-column: 1/-1;
+  }
+  .backyard .byaf-tabs button {
+    font-size: 12px;
+  }
+  .backyard .byaf-bg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .backyard .byaf-preview:has(.note) {
+    min-height: 52px;
+  }
+  .backyard .byaf-card {
+    gap: 10px;
+    padding: 9px;
+  }
+}

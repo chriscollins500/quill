@@ -1,0 +1,21 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share an original writing exercise, an editing technique or a workflow someone else can try. Check hidden card fields and image metadata before sharing. Keep examples appropriate for a general audience and use material you have permission to publish.
+  - type: textarea
+    id: creation
+    attributes:
+      label: What did you make or discover?
+      description: A tiny fictional example or a before-and-after passage is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: recipe
+    attributes:
+      label: How can another writer try it?
+      description: Mention the tools, formats and any relevant host settings.
+  - type: input
+    id: credits
+    attributes:
+      label: Credits or public source links

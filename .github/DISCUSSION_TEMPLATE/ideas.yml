@@ -1,0 +1,24 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [See the open design questions](https://github.com/chriscollins500/quill/blob/main/ROADMAP.md). A short story about your workflow can help more than a list of controls. Please use made-up examples.
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you working on?
+      description: Tell us the moment when the editor gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: How could it feel easier?
+      description: Describe the outcome you want and a detail the editor must preserve.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Have you found a workaround?
+      description: Include any tradeoffs another writer should know about.
