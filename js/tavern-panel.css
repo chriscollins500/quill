@@ -61,6 +61,25 @@
   flex: none;
   accent-color: var(--gold);
 }
+.st-decision .st-full-text {
+  margin: 4px 12px;
+}
+.st-full-text summary {
+  padding: 8px 0;
+  cursor: pointer;
+  color: var(--gold);
+}
+.st-full-text pre {
+  max-height: 14rem;
+  margin: 6px 0 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+}
 .st-decision small {
   display: block;
   color: var(--muted);

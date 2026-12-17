@@ -70,15 +70,18 @@
   function toast(message, bad = false) {
     clearTimeout(timer);
     const box = $('#toast');
-    box.hidden = false;
     box.replaceChildren(icon(bad ? 'warning' : 'check'), message);
     box.className = bad ? 'bad' : '';
-    timer = setTimeout(() => (box.hidden = true), bad ? 7500 : 3000);
+    timer = setTimeout(() => {
+      box.replaceChildren();
+      box.className = '';
+    }, bad ? 7500 : 3000);
   }
   function fail(error) {
     if (modal.open) {
       panel.querySelector('.error')?.remove();
       const node = el('p', 'error', error.message);
+      node.setAttribute('role', 'alert');
       panel.prepend(node);
       node.scrollIntoView({ block: 'nearest' });
     } else toast(error.message, true);
@@ -106,8 +109,13 @@
   function show(title, content, cls = '') {
     panel.replaceChildren(content);
     $('#modal-title').textContent = title;
+    if (panel.querySelector('#modal-description')) modal.setAttribute('aria-describedby', 'modal-description');
+    else modal.removeAttribute('aria-describedby');
     modal.className = cls;
     if (!modal.open) modal.showModal();
+    // A command can replace the panel of an already-open dialog and remove
+    // the focused search field. Native dialog autofocus only runs on open.
+    else if (!modal.contains(document.activeElement)) $('#close').focus();
     modal.scrollTop = 0;
   }
   const close = () => {
@@ -115,7 +123,12 @@
     panel.replaceChildren();
   };
   modal.addEventListener('close', () => {
-    if (!modal.open) panel.replaceChildren();
+    if (modal.open) return;
+    panel.replaceChildren();
+    // Native Escape can restore focus without a live editing selection in Chromium.
+    const target = document.activeElement;
+    if (target.selectionStart != null)
+      target.setSelectionRange(target.selectionStart, target.selectionEnd, target.selectionDirection);
   });
   $('#close').onclick = close;
   modal.onclick = (e) => {

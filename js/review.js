@@ -47,6 +47,17 @@
     );
   }
   function open(card, change, render) {
+    // Applying a suggestion rebuilds the form. Remember the F7 opener in
+    // that section so Escape can return even if the original node is gone.
+    const opener = document.activeElement;
+    const fields = opener.closest('#fields');
+    const section = fields?.dataset.section;
+    const { selectionStart, selectionEnd, selectionDirection } = opener;
+    const matches = () =>
+      [...fields.querySelectorAll('[aria-label]')].filter(
+        (n) => n.type === opener.type && n.getAttribute('aria-label') === opener.getAttribute('aria-label')
+      );
+    const index = fields ? matches().indexOf(opener) : -1;
     const settings = preferences(),
       options = [['*', 'All writing']];
     const paths = new Map();
@@ -159,6 +170,7 @@
       check();
     }
     function paint() {
+      if (content.contains(document.activeElement)) scope.focus();
       const { issues, checked, truncated } = lastReport;
       const shown = issues.filter((i) => !ignored.has(identify(i)));
       const count = shown.length;
@@ -252,6 +264,7 @@
     }
     function check() {
       if (!waiting()) return;
+      if (content.contains(document.activeElement)) scope.focus();
       if (busy) dispose();
       busy = true;
       settings.dialect = dialect.value;
@@ -295,6 +308,18 @@
       if (waiting()) return;
       modal.removeEventListener('close', closed);
       dispose();
+      if (modal.open || document.activeElement !== document.body || opener.isConnected) return;
+      if (index >= 0 && fields.dataset.section === section) {
+        const target = matches()[index];
+        if (target) {
+          target.focus();
+          if (selectionStart != null) {
+            const position = (offset) => offset === opener.value.length ? target.value.length : offset;
+            target.setSelectionRange(position(selectionStart), position(selectionEnd), selectionDirection);
+          }
+        }
+      }
+      if (document.activeElement === document.body) document.querySelector('#proofread').focus();
     }
     modal.addEventListener('close', closed);
     check();

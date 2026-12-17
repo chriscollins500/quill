@@ -53,13 +53,19 @@
         b = display(remote);
       let difference = 0;
       while (difference < a.length && a[difference] === b[difference]) difference++;
-      conflicts.push({
+      const conflict = {
         key,
         label: preview(label),
         local: preview(a, difference),
         remote: preview(b, difference),
         canKeep,
-      });
+      };
+      // A preview centers on the first difference. Preserve later changes
+      // and line breaks without duplicating strings for short choices.
+      if (canKeep && typeof local === 'string' && typeof remote === 'string' &&
+          (conflict.local !== a || conflict.remote !== b))
+        conflict.full = { local, remote };
+      conflicts.push(conflict);
       return canKeep;
     }
     // Lists are atomic. Concurrent reorderings or delete/edit pairs cannot

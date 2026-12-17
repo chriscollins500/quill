@@ -28,7 +28,7 @@ body:
     attributes:
       label: Version and environment
       description: Give the Quill version or URL, browser and operating system. Add Node.js or SillyTavern versions if relevant.
-      placeholder: Quill 1.9.0, Chrome on Windows
+      placeholder: Quill 1.10.0, Chrome on Windows
     validations:
       required: true
   - type: textarea

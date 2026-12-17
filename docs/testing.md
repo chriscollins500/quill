@@ -16,6 +16,10 @@ If you already have Playwright, supply `PLAYWRIGHT_PATH` as the absolute path to
 - `npm run test:browser` opens the portable editor. `npm run test:served` opens its local HTTP counterpart.
 - `npm run test:guide`, `npm run test:tools` and `npm run test:proofread` exercise editor workflows.
 - `npm run test:storage` checks draft storage and quota handling in Chromium.
+- `npm run test:exports` compares [reviewed downloads](export-review.md) and reopens a separate profile PNG on both builds.
+- `npm run test:keyboard` checks the [keyboard path](keyboard-audit.md) at 320 and 768 CSS pixels in both builds.
+
+The sandboxed studio check passed with Playwright 1.65.2 and Chrome 159. Playwright 1.62.1 tried to access the service worker API in the opaque frame when blocking workers. Keep the sandbox intact if you encounter this error.
 
 Some browser checks write screenshots to `.validation/`. Keep these local.
 
@@ -29,6 +33,8 @@ The remaining commands also need the browser setup. [The session helper](../test
 | --- | --- |
 | `test:fields`, `test:upgrade`, `test:dialogue`, `test:lab` | Field bindings, old formats, dialogue and prompt assembly |
 | `test:groups`, `test:presets`, `test:extensions` | Group chat, preset and extension effects |
+| `test:trace` | [Eight prompt comparisons](prompt-trace.md) before and after a PNG round trip |
+| `test:conflict` | [A new host reply during conflict review](conflict-review.md), save and encrypted restore |
 | `test:byaf` | Backyard archive conversion and host import |
 | `test:tavern`, `test:save`, `test:live` | Profile import, restore and live save paths |
 | `test:auto`, `test:incoming` | Browser updates, active chats, concurrent edits and conflict handling |

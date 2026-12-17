@@ -2,6 +2,15 @@
 
 [Latest downloads](https://github.com/chriscollins500/quill/releases/latest) · [Setup and recovery](https://github.com/chriscollins500/quill/wiki) · [Report a regression](https://github.com/chriscollins500/quill/issues/new/choose)
 
+## Quill 1.10.0 · Quill Live 1.0.2
+
+- [Review a download](docs/export-review.md) before saving it. Quill reopens the file and lists the fields, artwork, scenarios and conversations it contains. A separate profile PNG leaves custom extensions, extra files and chat history behind.
+- [Trace the opening, scenario and character’s note](docs/prompt-trace.md) in Prompt inspector. Compare the stored words with the active preset and see how two speakers use shared history.
+- [Compare full scene descriptions](docs/conflict-review.md) on both sides of a conflict. If another turn arrives while Quill saves a checkpoint, you now get a fresh review instead of applying a stale choice.
+- [Use the keyboard](docs/keyboard-audit.md) to switch sections, proofread, review warnings and export. Focus returns to the editor after Escape. Narrow layouts keep focus outlines and announce save status.
+
+Keep your original drafts and export important work before changing browser or file location. Quill Live remains at 1.0.2. No extension update is needed.
+
 ## Quill 1.9.0 · Quill Live 1.0.2
 
 ### Changes from SillyTavern reach the editor

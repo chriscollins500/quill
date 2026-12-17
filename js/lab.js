@@ -268,7 +268,7 @@
       'Character’s note',
       note?.prompt,
       history.state === 'ready'
-        ? ready('Injected into chat at depth ' + (note?.depth ?? 4) + ' as ' + (note?.role ?? 'system') + '.')
+        ? ready('Configured for depth ' + (note?.depth ?? 4) + ' as ' + (note?.role ?? 'system') + '.')
         : history
     );
     const counts = [0, 0, 0];
@@ -354,6 +354,51 @@
       )
     );
     box.oninput = refresh;
+    // Keep the stored wording visible even when a preset blocks the field.
+    // Only status and explanation change when a reader compares presets.
+    const traceFields = new Map();
+    function traceField(id, value, explanation) {
+      const title = el('strong');
+      const state = el('span', 'lab-state');
+      const reason = note('');
+      traceFields.set(id, { title, state, reason });
+      return el(
+        'div',
+        'lab-line',
+        row(title, gap(), state),
+        el('div', 'change-text', value?.trim() ? value : 'No text stored'),
+        reason,
+        note(explanation)
+      );
+    }
+    const trace = el(
+      'details',
+      'group',
+      el('summary', '', 'Trace the opening, scenario and note'),
+      stack(
+        note(
+          'These are your stored words. Quill estimates which can reach a solo prompt. To see what SillyTavern actually used, open Prompt Itemization for that reply.'
+        ),
+        traceField(
+          'opening',
+          d.first_mes,
+          'The selected greeting starts the history. {{user}} becomes the user’s name.'
+        ),
+        traceField(
+          'scenario',
+          d.scenario,
+          'Look for {{scenario}} in the template or format. A chat override can replace the card scenario.'
+        ),
+        traceField(
+          'note',
+          d.extensions?.depth_prompt?.prompt,
+          'Depth counts back from the newest message. At depth 1 the note goes just before it.'
+        ),
+        note(
+          'In a group using Swap, the selected greetings can stay in shared history. SillyTavern takes the scenario and character’s note from the current speaker. Check each speaker’s prompt separately.'
+        )
+      )
+    );
     let custom = null,
       current = chat,
       serial = 0;
@@ -386,6 +431,12 @@
         count('ready') + ' eligible · ' + count('blocked') + ' blocked · ' + count('review') + ' to check';
       results.replaceChildren();
       for (const line of lines) {
+        const field = traceFields.get(line.id);
+        if (field) {
+          field.title.textContent = line.label;
+          field.state.textContent = names[line.state];
+          field.reason.textContent = line.reason;
+        }
         const color = { ready: 'lab-ready', empty: 'note', blocked: 'problem', review: 'accent' }[line.state];
         const card = el(
           'div',
@@ -451,6 +502,7 @@
       settings,
       editor,
       summary,
+      trace,
       results,
       el(
         'details',

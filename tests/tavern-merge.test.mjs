@@ -201,6 +201,23 @@ test('same-field conflicts preserve incoming history for either choice', async (
     assert.equal(result.dirty, side === 'local');
   }
 });
+test('long competing scenes offer both complete versions behind short previews', async () => {
+  const f = setup(),
+    base = await f.open(),
+    local = structuredClone(base);
+  const common = 'One more page from the log. '.repeat(12);
+  const mine = common + 'West\n' + common + '<blue>';
+  const theirs = common + 'East\n' + common + '<red>';
+  await change(local, (ws) => (ws.scenarios[0].narrative = mine));
+  f.writeChat(chat, theirs);
+  const { conflicts } = await reconcile(base, local, await f.open());
+  assert.equal(conflicts.length, 1);
+  const [choice] = conflicts;
+  assert.match(choice.local, /West/);
+  assert.match(choice.remote, /East/);
+  assert(choice.local.length <= 161 && choice.remote.length <= 161);
+  assert.deepEqual(choice.full, { local: mine, remote: theirs });
+});
 test('a deleted native chat cannot be recreated by a stale edit or explicit keep', async () => {
   const f = setup(),
     base = await f.open(),
