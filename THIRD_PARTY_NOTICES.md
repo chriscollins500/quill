@@ -1,5 +1,7 @@
 # Third-party notices
 
+The website uses [Space Grotesk](https://github.com/floriankarsten/space-grotesk), distributed under the [SIL Open Font License](site/assets/space-grotesk-OFL.txt).
+
 Quill's original code is distributed under the [MIT License](LICENSE). The following components retain their own terms in both the source checkout and the portable editor.
 
 | Component | Terms and provenance | Use in Quill |

@@ -3,7 +3,7 @@ name: CodeQL
 on:
   pull_request:
   push:
-    branches: ['**']
+    branches: [main]
   schedule:
     - cron: '37 5 * * 2'
 

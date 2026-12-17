@@ -1,0 +1,185 @@
+name: Publish Quill release
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: quill-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'chriscollins500/quill' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      html: ${{ steps.hash.outputs.html }}
+      live: ${{ steps.hash.outputs.live }}
+      sums: ${{ steps.hash.outputs.sums }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Read the release version at the dispatched commit
+        id: version
+        run: |
+          set -euo pipefail
+          tag="v$(jq -er '.version' package.json)"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+          printf 'TAG=%s\n' "$tag" >> "$GITHUB_ENV"
+          grep -q '[^[:space:]]' docs/release-notes.md
+      - &verify-refs
+        name: Require current main and the published version tag at this commit
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          ref="refs/tags/$TAG"
+          refs=$(git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" \
+            refs/heads/main "$ref" "$ref^{}")
+          get_ref() { awk -v ref="$1" '$2 == ref {print $1}' <<< "$refs"; }
+          main=$(get_ref refs/heads/main)
+          tag=$(get_ref "$ref")
+          peeled=$(get_ref "$ref^{}")
+          if [[ -z "$tag" || "${peeled:-$tag}" != "$GITHUB_SHA" || "$main" != "$GITHUB_SHA" ]]; then
+            echo "::error::Publish only when $TAG and main both resolve to $GITHUB_SHA."
+            exit 1
+          fi
+      - name: Build and test the offline editor and Quill Live
+        run: |
+          npm run build
+          npm test
+      - name: Stage only the release files and record all three digests
+        id: hash
+        run: |
+          set -euo pipefail
+          mkdir output
+          cp Quill.html assets/quill-live.zip output/
+          cd output
+          test -s Quill.html
+          test -s quill-live.zip
+          sha256sum Quill.html quill-live.zip > SHA256SUMS
+          sha256sum --check --strict SHA256SUMS
+          digest() { sha256sum "$1" | cut -d' ' -f1; }
+          {
+            echo "html=$(digest Quill.html)"
+            echo "live=$(digest quill-live.zip)"
+            echo "sums=$(digest SHA256SUMS)"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: upload
+        with:
+          path: output/
+          name: quill-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 1
+
+  attest:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    strategy:
+      matrix:
+        include:
+          - file: Quill.html
+            digest: ${{ needs.build.outputs.html }}
+          - file: quill-live.zip
+            digest: ${{ needs.build.outputs.live }}
+          - file: SHA256SUMS
+            digest: ${{ needs.build.outputs.sums }}
+    steps:
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ matrix.file }}
+          subject-digest: sha256:${{ matrix.digest }}
+          push-to-registry: false
+          create-storage-record: false
+
+  publish:
+    needs: [build, attest]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      attestations: read
+    env:
+      TAG: ${{ needs.build.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          path: output
+          merge-multiple: true
+      - name: Match build digests, source, signer and release metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HTML_SHA: ${{ needs.build.outputs.html }}
+          LIVE_SHA: ${{ needs.build.outputs.live }}
+          SUMS_SHA: ${{ needs.build.outputs.sums }}
+        run: |
+          set -euo pipefail
+          cd output
+          printf '%s  Quill.html\n%s  quill-live.zip\n%s  SHA256SUMS\n' \
+            "$HTML_SHA" "$LIVE_SHA" "$SUMS_SHA" | sha256sum --check --strict -
+          sha256sum Quill.html quill-live.zip | cmp - SHA256SUMS
+          for file in Quill.html quill-live.zip SHA256SUMS; do
+            for attempt in 1 2 3 4 5; do
+              if gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" \
+                --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
+                --source-ref refs/heads/main --source-digest "$GITHUB_SHA" \
+                --deny-self-hosted-runners; then
+                break
+              fi
+              if [[ "$attempt" == 5 ]]; then exit 1; fi
+              sleep 5
+            done
+          done
+          source_file() {
+            gh api "repos/$GITHUB_REPOSITORY/contents/$1?ref=$GITHUB_SHA" \
+              -H 'Accept: application/vnd.github.raw+json'
+          }
+          version=$(source_file package.json | jq -er '.version')
+          [[ "$TAG" == "v$version" ]]
+          source_file docs/release-notes.md > "$RUNNER_TEMP/release-notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/release-notes.md"
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq "$TAG" <<< "$tags"; then
+            echo "::error::A draft or release already exists for $TAG."
+            exit 1
+          fi
+      - *verify-refs
+      - name: Create the release and compare fresh downloads byte for byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Quill $TAG" --notes-file "$RUNNER_TEMP/release-notes.md" \
+            output/Quill.html output/quill-live.zip output/SHA256SUMS
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir downloaded
+          for file in Quill.html quill-live.zip SHA256SUMS; do
+            cmp "output/$file" "downloaded/$file"
+          done
+      - *verify-refs

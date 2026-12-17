@@ -13,6 +13,14 @@ npm run build
 npm test
 ```
 
+## Preview the website
+
+Run `npm run site:build` and then `npm run site:preview`. Follow the printed loopback address, including the project prefix. The builder refuses to overwrite an existing output folder. To compare another build, give both commands the same fresh folder with `-- --out=dist-next`.
+
+The website and its browser editor are generated separately from the portable download. The editor runs inside a sandbox without profile access. Use the [optional browser tools](docs/testing.md) with `npm run test:studio` and `npm run test:website -- --export`. The second check uses the default `dist` output and requires a browser that can decode H.264. Set `SITE_URL=https://chriscollins500.github.io/quill/` to check the live version. Run `npm run site:media` only to replace the public sample screenshots and movie, with FFmpeg, Chromium and Playwright available.
+
+The [release guide](docs/release.md) covers the version tag, checksums and signed build provenance.
+
 Open the generated `Quill.html` in a browser. To work on the source editor or local API, run `node server.mjs` and visit the loopback address it prints. Keep the session token out of screenshots, terminal recordings and logs.
 
 Edit the source files, then rebuild to test the exact download. The build regenerates both the standalone HTML and the optional Quill Live ZIP. Hand edits to generated files disappear on the next build.

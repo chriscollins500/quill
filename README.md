@@ -86,6 +86,8 @@ Both interfaces accept card data or files in `exchange/`. Use trusted clients an
 
 ## Join the project
 
+[Project board](https://github.com/users/chriscollins500/projects/4) · [Release verification](docs/release.md) · [Site development](CONTRIBUTING.md#preview-the-website)
+
 [Ask a question](https://github.com/chriscollins500/quill/discussions/categories/q-a) · [Get help](SUPPORT.md) · [Report a bug](https://github.com/chriscollins500/quill/issues/new/choose) · [Report a vulnerability privately](SECURITY.md)
 
 [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md)
