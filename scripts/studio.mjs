@@ -218,7 +218,7 @@ export async function buildStudio() {
     scripts.push('<script>' + body + '</script>');
   }
   inline('globalThis.ART=' + JSON.stringify(art) + ';');
-  for (const [tag, path] of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
+  for (const [tag, path] of html.matchAll(/<script src="(js\/[a-z0-9-]+\.js)"><\/script\s*>/gi)) {
     if (!path.startsWith('js/tavern-')) inline(forStudio(path, await text(path)));
     html = html.replace(tag, '');
   }
@@ -232,7 +232,7 @@ export async function buildStudio() {
     "style-src 'unsafe-inline'",
     'img-src data: blob:',
   ].join('; ');
-  assert.doesNotMatch(html, /<script src=|id="tavern"|rel="stylesheet"/);
+  assert.doesNotMatch(html, /<script\b|id="tavern"|rel="stylesheet"/i);
   return html
     .replace(
       '<meta charset="UTF-8">',

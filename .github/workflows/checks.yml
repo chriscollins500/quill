@@ -3,7 +3,7 @@ name: Project checks
 on:
   pull_request:
   push:
-    branches: ['**']
+    branches: [main]
 
 permissions: {}
 
