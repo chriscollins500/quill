@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { entrypoints } from './entrypoints.mjs';
 
 const bytes = (path) => readFile(new URL('../' + path, import.meta.url));
 const text = async (path) => (await bytes(path)).toString('utf8').replace(/\r\n?/g, '\n');
@@ -218,9 +219,10 @@ export async function buildStudio() {
     scripts.push('<script>' + body + '</script>');
   }
   inline('globalThis.ART=' + JSON.stringify(art) + ';');
-  for (const [tag, path] of html.matchAll(/<script src="(js\/[a-z0-9-]+\.js)"><\/script\s*>/gi)) {
+  const entries = entrypoints(html);
+  html = entries.html;
+  for (const path of entries.paths) {
     if (!path.startsWith('js/tavern-')) inline(forStudio(path, await text(path)));
-    html = html.replace(tag, '');
   }
   const policy = [
     "default-src 'none'",

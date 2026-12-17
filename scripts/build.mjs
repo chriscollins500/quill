@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import '../js/codec.js';
+import { entrypoints } from './entrypoints.mjs';
 const root = new URL('../', import.meta.url);
 const file = (p) => new URL(p, root);
 const source = (p) => readFile(file(p), 'utf8');
@@ -41,10 +42,9 @@ function embed(js) {
   return '<script>' + text + '</script>';
 }
 const scripts = [embed('globalThis.ART=' + JSON.stringify(art) + ';')];
-for (const [tag, path] of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
-  scripts.push(embed(await source(path)));
-  html = html.replace(tag, '');
-}
+const entries = entrypoints(html);
+html = entries.html;
+for (const path of entries.paths) scripts.push(embed(await source(path)));
 const policy =
   "default-src 'none'; script-src " +
   hashes.join(' ') +
